@@ -20,7 +20,7 @@ variable "force_destroy" {
 
 variable "lifecycle_rules" {
   description = "Lifecycle rules. Empty list disables lifecycle management"
-  type = list(obejct({
+  type = list(object({
     id                         = string
     prefix                     = optional(string, "")
     enabled                    = optional(bool, true)

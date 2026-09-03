@@ -36,6 +36,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "s3_lifecycle_config" {
   depends_on = [aws_s3_bucket_versioning.s3_bucket_versioning]
 
   dynamic "rule" {
+
     for_each = var.lifecycle_rules
     content {
       id     = rule.value.id
@@ -46,7 +47,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "s3_lifecycle_config" {
 
       #   A nested dynamic over a 0-or-1 element list is how you make a block optional
       dynamic "expiration" {
-        for_each = rule.value.expiration_days == null ? [] : [rule.value.transition_to_ia_days]
+        for_each = rule.value.expiration_days == null ? [] : [rule.value.expiration_days]
         content {
           days = expiration.value
         }
