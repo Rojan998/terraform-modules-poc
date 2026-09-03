@@ -14,3 +14,9 @@ variable "environment" {
   type        = string
   default     = "dev"
 }
+
+variable "profile" {
+  description = "AWS profile name"
+  type        = string
+  default     = "terraform-dev"
+}

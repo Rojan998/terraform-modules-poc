@@ -6,6 +6,7 @@ module "data_bucket" {
     purpose     = "application-data"
     environment = var.environment
   }
+  force_destroy = true
 }
 
 
